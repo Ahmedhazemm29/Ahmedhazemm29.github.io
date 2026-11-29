@@ -85,13 +85,19 @@ ul.pts li{margin-bottom:6px}
 .skills div{border-top:1px solid var(--line);padding-top:10px}
 .skills b{display:block;margin-bottom:4px}
 .skills p{color:var(--soft);font-size:15.5px}
-footer{background:var(--ink);color:var(--bg)}
-footer h2{color:var(--bg)}
-footer .two a{color:var(--yel);font-weight:600}
-footer dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:0}
-footer dt{opacity:.7}
-footer dd{margin:0;overflow-wrap:anywhere}
-.small{font-size:13px;opacity:.7;margin-top:28px}
+footer{background:#141414;color:#ecebe6;color-scheme:dark}
+footer h2{color:#fff}
+footer .intro{color:#a9a8a1;max-width:60ch;font-size:17px}
+footer .mail{display:inline-block;margin:18px 0 30px;font-size:clamp(22px,3vw,34px);font-weight:700;letter-spacing:-.02em;color:#fff;text-decoration:none;border-bottom:2px solid #4c4c48;padding-bottom:4px;overflow-wrap:anywhere}
+footer .mail:hover,footer .mail:focus-visible{border-color:#fff;outline:none}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));border-top:1px solid #2e2e2b}
+footer .it{display:flex;flex-direction:column;gap:2px;padding:16px 0;border-bottom:1px solid #2e2e2b;color:#ecebe6;text-decoration:none}
+footer .cols>div{padding-right:24px}
+footer .it span{font-size:13px;color:#8d8c86}
+footer .it b{font-weight:500;font-size:16px;overflow-wrap:anywhere}
+footer a.it:hover b,footer a.it:focus-visible b{text-decoration:underline;text-underline-offset:4px}
+footer a.it:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.small{font-size:13px;color:#8d8c86;margin-top:28px}
 @keyframes sway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-5deg)}}
 @keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
 .arm{transform-box:view-box;transform-origin:330px 52px;animation:sway 6s ease-in-out infinite}
@@ -111,7 +117,7 @@ footer dd{margin:0;overflow-wrap:anywhere}
 <p class="lede">Mechatronics Engineering student at the German International University (GIU), graduating 2027. I work on the software side of robots: computer vision, ROS 2 and edge AI, with hands-on industrial control experience from ABB 800xA to Siemens S7-1200.</p>
 <div class="links"><a class="btn solid" href="#work">See the work</a><a class="btn" href="https://github.com/Ahmedhazemm29">GitHub</a><a class="btn" href="https://www.linkedin.com/in/-ahmed-hazem">LinkedIn</a></div>
 </div>
-<div class="avail">Open to a 5 to 6 month internship from February 2027<span>Robotics, automation, computer vision or embedded AI. Based in Germany until 31 Jan 2027.</span></div>
+<div class="avail">Open to a 5 to 6 month internship from February 2027<span>Robotics, automation, computer vision or embedded AI. Based in Germany.</span></div>
 </div>
 
 <div class="cell" id="work">
@@ -323,18 +329,12 @@ footer dd{margin:0;overflow-wrap:anywhere}
 
 <footer class="band" id="contact"><div class="wrap">
 <h2>Let's talk</h2>
-<p style="opacity:.8;max-width:60ch">Looking for a robotics, automation, computer vision or embedded AI internship in Germany from February 2027.</p>
-<div class="two" style="margin-top:20px">
-<dl>
-<dt>Email</dt><dd><a href="mailto:a214.shams@gmail.com">a214.shams@gmail.com</a></dd>
-<dt>Phone (DE)</dt><dd>+49 152 04260622 (calls)</dd>
-<dt>WhatsApp (EG)</dt><dd>+20 106 783 3151</dd>
-</dl>
-<dl>
-<dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/-ahmed-hazem">linkedin.com/in/-ahmed-hazem</a></dd>
-<dt>GitHub</dt><dd><a href="https://github.com/Ahmedhazemm29">github.com/Ahmedhazemm29</a></dd>
-<dt>GrabCAD</dt><dd><a href="https://grabcad.com/ahmed.hazem-23">grabcad.com/ahmed.hazem-23</a></dd>
-</dl>
+<p class="intro">Looking for a robotics, automation, computer vision or embedded AI internship in Germany from February 2027.</p>
+<a class="mail" href="mailto:a214.shams@gmail.com">a214.shams@gmail.com</a>
+<div class="cols">
+<div><div class="it"><span>Phone, Germany</span><b>+49 152 04260622 (calls)</b></div><div class="it"><span>WhatsApp, Egypt</span><b>+20 106 783 3151</b></div></div>
+<div><a class="it" href="https://www.linkedin.com/in/-ahmed-hazem"><span>LinkedIn</span><b>linkedin.com/in/-ahmed-hazem</b></a><a class="it" href="https://github.com/Ahmedhazemm29"><span>GitHub</span><b>github.com/Ahmedhazemm29</b></a></div>
+<div><a class="it" href="https://grabcad.com/ahmed.hazem-23"><span>GrabCAD</span><b>grabcad.com/ahmed.hazem-23</b></a><div class="it"><span>Location</span><b>Germany</b></div></div>
 </div>
 <p class="small">© 2026 Ahmed Hazem</p>
 </div></footer>
