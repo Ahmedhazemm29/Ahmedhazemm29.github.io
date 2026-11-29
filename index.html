@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Hazem Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: an engineer's portfolio, calm and exact
+   IDEA an industrial machine datasheet: aluminium frame, spec rows, one safety-yellow mark
+   PICTURE the UR5e workcell drawn large, hand tracked inside the yellow 0.25 m caution zone
+   COLOUR white / concrete planes, black ink, UR steel blue support, safety yellow accent
+   TYPE Hanken Grotesk 800 display + Hanken Grotesk text
+   LAYOUT title across the top, workcell full width beneath with spec rail; phone: title, drawing, specs */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131312);--ink:light-dark(#121212,#ecebe6);--soft:light-dark(#55554f,#a9a8a1);--plane:light-dark(#e6e6e1,#1f1f1d);--plane2:light-dark(#d6d6d0,#2a2a27);--line:light-dark(#c9c9c2,#3a3a36);--blue:light-dark(#2d6db0,#6aa6e6);--blue2:light-dark(#1c4f86,#4c87c8);--yel:#ffd400;--steel:light-dark(#c3c8cc,#8d949a);--steel2:light-dark(#8e979e,#5f676d);--steel3:light-dark(#eef1f3,#b9c0c5)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav b{font-weight:800;margin-right:auto;letter-spacing:-.01em}
+nav a{text-decoration:none;color:var(--soft);font-weight:500;padding:6px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+h1{font-size:clamp(40px,6.4vw,76px);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 8px;text-wrap:balance}
+h3{font-size:22px;line-height:1.15;letter-spacing:-.01em;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:60ch;margin-top:14px}
+.head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.avail{background:var(--yel);color:#121212;padding:16px 18px;font-weight:600;line-height:1.4}
+.avail span{display:block;font-weight:500;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover,.btn:focus-visible{background:var(--blue);border-color:var(--blue);color:#fff;outline:none}
+.cell{background:var(--plane);display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);margin-top:28px}
+.fig{position:relative;min-height:380px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.rail{border-left:1px solid var(--line);display:grid;align-content:stretch}
+.spec{padding:14px 20px;border-bottom:1px solid var(--line)}
+.spec:last-child{border-bottom:0}
+.spec b{display:block;font-size:clamp(26px,2.6vw,34px);line-height:1.05;letter-spacing:-.02em;font-weight:800;white-space:nowrap}
+.spec span{font-size:14px;color:var(--soft)}
+.cap{font-size:14px;color:var(--soft);padding:10px 20px;border-top:1px solid var(--line);grid-column:1/-1}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-top:2px solid var(--ink);padding-top:22px;margin-top:34px}
+.feat .txt{padding-right:36px}
+.feat .draw{background:var(--plane);position:relative;min-height:300px}
+.feat .draw svg{position:absolute;inset:0;width:100%;height:100%}
+.meta{font-size:14px;color:var(--soft);margin-bottom:10px}
+ul.pts{margin:0 0 14px;padding-left:20px}
+ul.pts li{margin-bottom:6px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line);margin:16px 0}
+.nums div{padding:10px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nums b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.nums span{font-size:13px;color:var(--soft);line-height:1.35;display:block}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px;padding:0;list-style:none}
+.tags li{font-size:13px;padding:3px 9px;background:var(--plane2);font-weight:500}
+.tl a{font-weight:600;color:var(--blue)}
+.plane{background:var(--plane)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin-top:24px}
+.card{background:var(--bg);padding:20px;display:flex;flex-direction:column}
+.card h3{font-size:19px}
+.card p{font-size:15.5px;color:var(--soft);margin-bottom:8px}
+.card .when{font-size:13px;color:var(--soft);margin-bottom:6px}
+.card .big{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1;margin:4px 0 8px}
+.card .tags{margin-top:auto;margin-bottom:0;padding-top:8px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.filters button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px}
+.job{border-top:2px solid var(--ink);padding-top:16px}
+.job .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.job .row span{color:var(--soft);font-size:15px;white-space:nowrap}
+.award{background:var(--blue);color:#fff;padding:22px 24px;margin-top:28px}
+.award b{font-size:clamp(20px,2.2vw,26px);line-height:1.2;display:block;letter-spacing:-.01em}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px 36px;margin-top:20px}
+.skills div{border-top:1px solid var(--line);padding-top:10px}
+.skills b{display:block;margin-bottom:4px}
+.skills p{color:var(--soft);font-size:15.5px}
+footer{background:var(--ink);color:var(--bg)}
+footer h2{color:var(--bg)}
+footer .two a{color:var(--yel);font-weight:600}
+footer dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:0}
+footer dt{opacity:.7}
+footer dd{margin:0;overflow-wrap:anywhere}
+.small{font-size:13px;opacity:.7;margin-top:28px}
+@keyframes sway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-5deg)}}
+@keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+.arm{transform-box:view-box;transform-origin:330px 52px;animation:sway 6s ease-in-out infinite}
+.halo{animation:pulse 2.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.arm,.halo{animation:none}html{scroll-behavior:auto}}
+@media(max-width:860px){.cell{grid-template-columns:minmax(0,1fr)}.rail{border-left:0;border-top:1px solid var(--line);grid-template-columns:repeat(2,minmax(0,1fr))}.spec:nth-child(odd){border-right:1px solid var(--line)}.feat{grid-template-columns:minmax(0,1fr)}.feat .txt{padding-right:0}.feat .draw{order:-1;min-height:240px;margin-bottom:18px}}
+@media(max-width:700px){.head,.two{grid-template-columns:minmax(0,1fr)}.fig{min-height:230px}nav a.hide{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Ahmed Hazem</b><a href="#work">Work</a><a href="#more" class="hide">Projects</a><a href="#experience">Experience</a><a href="#skills" class="hide">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band"><div class="wrap">
+<div class="head">
+<div>
+<h1>Robotics &amp; automation engineer in training</h1>
+<p class="lede">Mechatronics Engineering student at the German International University (GIU), graduating 2027. I work on the software side of robots: computer vision, ROS 2 and edge AI, with hands-on industrial control experience from ABB 800xA to Siemens S7-1200.</p>
+<div class="links"><a class="btn solid" href="#work">See the work</a><a class="btn" href="https://github.com/Ahmedhazemm29">GitHub</a><a class="btn" href="https://www.linkedin.com/in/-ahmed-hazem">LinkedIn</a></div>
+</div>
+<div class="avail">Open to a 5 to 6 month internship from February 2027<span>Robotics, automation, computer vision or embedded AI. Based in Germany until 31 Jan 2027.</span></div>
+</div>
+
+<div class="cell" id="work">
+<div class="fig">
+<svg viewBox="0 0 660 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ceiling-mounted UR5e robot arm over a work table, with a tracked human hand entering the yellow caution zone around the gripper">
+<defs>
+<linearGradient id="lk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--steel3)"/><stop offset="1" stop-color="var(--steel)"/></linearGradient>
+<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--plane2)"/><line x1="0" y1="0" x2="0" y2="8" stroke="var(--line)" stroke-width="3"/></pattern>
+</defs>
+<rect x="40" y="28" width="580" height="16" fill="var(--steel2)"/>
+<rect x="40" y="28" width="580" height="4" fill="var(--steel3)"/>
+<rect x="40" y="28" width="16" height="352" fill="var(--steel2)"/>
+<rect x="604" y="28" width="16" height="352" fill="var(--steel2)"/>
+<rect x="100" y="300" width="460" height="16" fill="var(--ink)"/>
+<rect x="100" y="316" width="460" height="10" fill="url(#hatch)"/>
+<rect x="120" y="326" width="10" height="54" fill="var(--steel2)"/><rect x="530" y="326" width="10" height="54" fill="var(--steel2)"/>
+<rect x="150" y="270" width="44" height="30" fill="var(--blue)"/><rect x="150" y="270" width="44" height="6" fill="var(--blue2)"/>
+<rect x="210" y="282" width="30" height="18" fill="var(--steel2)"/>
+<rect x="310" y="44" width="40" height="14" fill="var(--steel2)"/>
+<g class="arm">
+<line x1="330" y1="58" x2="330" y2="110" stroke="url(#lk)" stroke-width="26" stroke-linecap="round"/>
+<circle cx="330" cy="110" r="19" fill="var(--blue)"/><circle cx="330" cy="110" r="8" fill="var(--steel3)"/>
+<line x1="330" y1="110" x2="300" y2="200" stroke="url(#lk)" stroke-width="22" stroke-linecap="round"/>
+<circle cx="300" cy="200" r="16" fill="var(--blue)"/><circle cx="300" cy="200" r="6" fill="var(--steel3)"/>
+<line x1="300" y1="200" x2="372" y2="226" stroke="url(#lk)" stroke-width="18" stroke-linecap="round"/>
+<circle cx="372" cy="226" r="13" fill="var(--blue)"/>
+<line x1="372" y1="226" x2="372" y2="246" stroke="var(--steel2)" stroke-width="14"/>
+<path d="M358 246h28v8h-4v16h-6v-16h-8v16h-6v-16h-4z" fill="var(--ink)"/>
+<circle class="halo" cx="372" cy="250" r="78" fill="none" stroke="var(--yel)" stroke-width="5" stroke-dasharray="10 8"/>
+</g>
+<g>
+<rect x="596" y="240" width="34" height="44" fill="var(--steel2)"/>
+<rect x="540" y="236" width="60" height="50" rx="10" fill="var(--plane2)" stroke="var(--ink)" stroke-width="2.5"/>
+<g fill="var(--plane2)" stroke="var(--ink)" stroke-width="2.5"><rect x="500" y="238" width="48" height="11" rx="5.5"/><rect x="494" y="252" width="54" height="11" rx="5.5"/><rect x="498" y="266" width="50" height="11" rx="5.5"/><rect x="508" y="280" width="40" height="10" rx="5"/><rect x="548" y="222" width="11" height="26" rx="5.5" transform="rotate(-30 553 235)"/></g>
+<rect x="486" y="214" width="124" height="84" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
+<g fill="var(--blue)"><circle cx="505" cy="243" r="4"/><circle cx="499" cy="257" r="4"/><circle cx="503" cy="271" r="4"/><circle cx="513" cy="285" r="4"/><circle cx="546" cy="226" r="4"/><circle cx="562" cy="262" r="4"/><circle cx="585" cy="262" r="4"/></g>
+</g>
+<g font-family="Hanken Grotesk,Arial,sans-serif" font-size="14" font-weight="600" fill="var(--ink)" style="paint-order:stroke;stroke:var(--plane);stroke-width:4px">
+<text x="452" y="118">0.25 m caution zone</text>
+<line x1="450" y1="122" x2="425" y2="190" stroke="var(--ink)" stroke-width="1.2"/>
+<text x="486" y="206">hand tracked at 30 FPS</text>
+<text x="70" y="72">UR5e, ceiling mounted</text>
+</g>
+</svg>
+</div>
+<div class="rail">
+<div class="spec"><b>30 FPS</b><span>C++ MediaPipe hand tracking</span></div>
+<div class="spec"><b>100 ms</b><span>predictive collision check over a 1.5 s look-ahead</span></div>
+<div class="spec"><b>25% → 8%</b><span>speed inside the 0.25 m caution zone</span></div>
+<div class="spec"><b>~10×</b><span>faster collision checking than service calls</span></div>
+</div>
+<p class="cap">Flagship project: real-time human-robot collaboration on a physical UR5e, ROS 2 Humble and MoveIt2. Details below.</p>
+</div>
+</div></header>
+
+<section class="band"><div class="wrap">
+<h2>Selected work</h2>
+<p class="lede" style="margin-top:0">Four projects that show how I build: perception feeding real hardware, tested on the real thing.</p>
+
+<article class="feat">
+<div class="txt">
+<h3>Human-Robot Collaboration on a UR5e</h3>
+<div class="meta">Feb to Jun 2026 · Industrial Robotics capstone, team of 8 · GIU</div>
+<p>A vision-based safety system that lets operators share a UR5e's workspace without a physical cage. A Kinect RGB-D camera and MediaPipe detect hands, which become live 3D collision objects in the MoveIt2 planning scene, so the robot replans around people while running an autonomous pick-and-place task.</p>
+<ul class="pts">
+<li>Predictive collision avoidance: estimates hand velocity and checks the next 1.5 s of the trajectory with forward kinematics every 100 ms.</li>
+<li>Layered response: slows to 8% speed inside 0.25 m, brakes mid-motion, moves to a safe point, then resumes its goal (Home, Pick or Drop).</li>
+<li>Task logic in BehaviorTree.CPP v4; collision volumes streamed to MoveIt2 at 20 Hz.</li>
+<li>Validated in ROS 2 simulation and on the physical robot.</li>
+</ul>
+<ul class="tags"><li>ROS 2 Humble</li><li>MoveIt2</li><li>C++</li><li>MediaPipe</li><li>Kinect</li><li>BehaviorTree.CPP</li></ul>
+<p class="tl"><a href="https://github.com/Ahmedhazemm29/ur5e-human-robot-collaboration">Source code</a> &nbsp;·&nbsp; <a href="https://youtube.com/playlist?list=PLH1RhmgV2rAvBs76L9SBMAl2i3MXFQklF">Demo videos</a> &nbsp;·&nbsp; <a href="https://github.com/Ahmedhazemm29/ros2-hand-obstacle-publisher">ROS 2 obstacle publisher package</a></p>
+</div>
+<div class="draw"><svg viewBox="0 0 420 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Pipeline from camera to hand detection to MoveIt2 planning scene to robot">
+<g font-family="Hanken Grotesk,Arial,sans-serif" font-size="14" font-weight="600">
+<rect x="30" y="40" width="160" height="56" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="46" y="64" fill="var(--ink)">Kinect RGB-D</text><text x="46" y="84" fill="var(--soft)" font-weight="500">camera frames</text>
+<rect x="230" y="40" width="160" height="56" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="246" y="64" fill="var(--ink)">MediaPipe C++</text><text x="246" y="84" fill="var(--soft)" font-weight="500">hands at 30 FPS</text>
+<rect x="230" y="150" width="160" height="56" fill="var(--blue)"/><text x="246" y="174" fill="#fff">MoveIt2 scene</text><text x="246" y="194" fill="#fff" font-weight="500">objects at 20 Hz</text>
+<rect x="30" y="150" width="160" height="56" fill="var(--yel)"/><text x="46" y="174" fill="#121212">FK look-ahead</text><text x="46" y="194" fill="#121212" font-weight="500">1.5 s, every 100 ms</text>
+<rect x="30" y="236" width="360" height="40" fill="var(--ink)"/><text x="46" y="261" fill="var(--bg)">UR5e: slow, brake, recover, resume</text>
+</g>
+<g stroke="var(--ink)" stroke-width="2" fill="none"><path d="M190 68h32"/><path d="M310 96v46"/><path d="M230 178h-32"/><path d="M110 206v22"/></g>
+<g fill="var(--ink)"><path d="M222 63l8 5-8 5z"/><path d="M305 142l5 8 5-8z"/><path d="M198 173l-8 5 8 5z"/><path d="M105 228l5 8 5-8z"/></g>
+</svg></div>
+</article>
+
+<article class="feat">
+<div class="txt">
+<h3>AI smart glasses for visually impaired students</h3>
+<div class="meta">Feb to Jun 2026 · Mechatronics project, team of 6 · GIU</div>
+<p>A wearable on an NVIDIA Jetson Orin Nano that gives visually impaired users real-time awareness of a university campus. Three buttons, three modes: awareness, navigation across the GIU campus map, and reading.</p>
+<div class="nums"><div><b>50 FPS</b><span>live feed while detection, depth and audio run in parallel</span></div><div><b>~80 ms</b><span>offline Piper text-to-speech</span></div><div><b>75 mm</b><span>stereo camera baseline</span></div></div>
+<ul class="pts">
+<li>YOLOv8 on TensorRT FP16 with a custom indoor dataset (doors, stairs, elevators) plus COCO classes, with distance from stereo depth.</li>
+<li>Priority arbitration so stair and close-obstacle alerts always interrupt lower-priority speech.</li>
+<li>Tesseract OCR with perspective warping; Gemini fallback for scene description and follow-up questions.</li>
+<li>Stereo calibration and rectification of dual IMX219 cameras, BMI160 IMU heading, 3D-printed PLA frame.</li>
+</ul>
+<ul class="tags"><li>Jetson Orin Nano</li><li>YOLOv8</li><li>TensorRT</li><li>Stereo vision</li><li>OCR / TTS</li><li>Python</li></ul>
+</div>
+<div class="draw"><svg viewBox="0 0 420 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Front view of the smart glasses with two stereo cameras 75 millimetres apart">
+<path d="M40 120h340v20c0 50-30 72-78 72-36 0-54-20-66-46-6-12-26-12-32 0-12 26-30 46-66 46-48 0-78-22-78-72z" fill="var(--ink)"/>
+<path d="M60 138h120c0 40-14 56-52 56s-68-16-68-56zM240 138h120c0 40-30 56-68 56s-52-16-52-56z" fill="var(--steel2)" opacity=".55"/>
+<rect x="142" y="92" width="34" height="34" rx="4" fill="var(--blue)"/><circle cx="159" cy="109" r="9" fill="var(--steel3)"/><circle cx="159" cy="109" r="4" fill="var(--ink)"/>
+<rect x="244" y="92" width="34" height="34" rx="4" fill="var(--blue)"/><circle cx="261" cy="109" r="9" fill="var(--steel3)"/><circle cx="261" cy="109" r="4" fill="var(--ink)"/>
+<g stroke="var(--ink)" stroke-width="1.5"><line x1="159" y1="84" x2="159" y2="56"/><line x1="261" y1="84" x2="261" y2="56"/><line x1="159" y1="64" x2="261" y2="64"/></g>
+<rect x="184" y="26" width="52" height="26" fill="var(--yel)"/>
+<text x="210" y="44" text-anchor="middle" font-family="Hanken Grotesk,Arial,sans-serif" font-size="15" font-weight="700" fill="#121212">75 mm</text>
+<g font-family="Hanken Grotesk,Arial,sans-serif" font-size="14" font-weight="600" fill="var(--ink)"><text x="40" y="250">Awareness</text><text x="172" y="250">Navigation</text><text x="310" y="250">Reading</text></g>
+<g fill="var(--blue)"><rect x="40" y="262" width="80" height="8"/><rect x="172" y="262" width="80" height="8"/><rect x="310" y="262" width="70" height="8"/></g>
+</svg></div>
+</article>
+
+<article class="feat">
+<div class="txt">
+<h3>Bachelor thesis: federated learning on fog nodes</h3>
+<div class="meta">Sep 2026 to present · Joint supervision, GIU and Heilbronn University of Applied Sciences · Ulm campus</div>
+<p>Investigating scalability constraints in privacy-preserving fog architectures for federated learning. I am building forecast-driven autoscaling that reallocates CPU to running Docker containers before predicted load arrives, and benchmarking parallel workers under static and dynamic limits.</p>
+<ul class="pts">
+<li>Federated BiGRU and LSTM load forecasting (FedAvg), reproduced from published work on a real web-traffic trace.</li>
+<li>Live testbed: ESP32 clients, a Raspberry Pi 5 fog node, MQTT, monitored with Prometheus, cAdvisor and Grafana.</li>
+<li>Compares a proactive planner against Kubernetes-style reactive autoscaling.</li>
+</ul>
+<ul class="tags"><li>Python</li><li>Docker</li><li>Federated learning</li><li>Prometheus</li><li>Grafana</li><li>ESP32</li></ul>
+<p class="tl"><a href="https://github.com/Ahmedhazemm29/proactive-fl-congestion-autoscaling">Project repository</a></p>
+</div>
+<div class="draw"><svg viewBox="0 0 420 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Edge devices send updates to a fog node, which scales container workers up before predicted load">
+<g font-family="Hanken Grotesk,Arial,sans-serif" font-size="14" font-weight="600">
+<g fill="var(--bg)" stroke="var(--ink)" stroke-width="2"><rect x="24" y="40" width="70" height="34"/><rect x="24" y="96" width="70" height="34"/><rect x="24" y="152" width="70" height="34"/><rect x="24" y="208" width="70" height="34"/></g>
+<g fill="var(--ink)"><text x="36" y="62">ESP32</text><text x="36" y="118">ESP32</text><text x="36" y="174">ESP32</text><text x="36" y="230">ESP32</text></g>
+<g stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="4 4"><line x1="94" y1="57" x2="160" y2="141"/><line x1="94" y1="113" x2="160" y2="141"/><line x1="94" y1="169" x2="160" y2="141"/><line x1="94" y1="225" x2="160" y2="141"/></g>
+<rect x="160" y="106" width="104" height="70" fill="var(--blue)"/><text x="174" y="136" fill="#fff">Fog node</text><text x="174" y="156" fill="#fff" font-weight="500">FedAvg</text>
+<line x1="264" y1="141" x2="296" y2="141" stroke="var(--ink)" stroke-width="2"/><path d="M296 136l8 5-8 5z" fill="var(--ink)"/>
+<text x="312" y="54" fill="var(--ink)">Workers</text>
+<g fill="var(--steel2)"><rect x="312" y="196" width="22" height="46"/><rect x="340" y="176" width="22" height="66"/></g>
+<g fill="var(--yel)"><rect x="368" y="130" width="22" height="112"/></g>
+<rect x="368" y="70" width="22" height="58" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="304" y="270" fill="var(--soft)" font-weight="500">scaled ahead</text>
+</g>
+</svg></div>
+</article>
+
+<article class="feat">
+<div class="txt">
+<h3>Elevator control system in ABB 800xA</h3>
+<div class="meta">Jul to Aug 2026 · ABB Aspire internship, Process Industries · Cairo</div>
+<p>A three-floor elevator controller built in ABB Control Builder with Function Block Diagram logic, and an Operator Workplace HMI for running and supervising it.</p>
+<ul class="pts">
+<li>Call handling, floor selection, position sensing, motor direction, door operation, reset and status monitoring.</li>
+<li>HMI covering 6 position sensors and 3 obstruction sensors, calls, doors, overload alarm and emergency stop, annotated for non-technical operators.</li>
+</ul>
+<ul class="tags"><li>ABB 800xA</li><li>Control Builder</li><li>FBD</li><li>HMI design</li></ul>
+</div>
+<div class="draw"><svg viewBox="0 0 420 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Three-floor elevator shaft with upper and lower position sensors at each floor">
+<rect x="150" y="24" width="120" height="252" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>
+<g stroke="var(--ink)" stroke-width="1.5"><line x1="150" y1="108" x2="270" y2="108"/><line x1="150" y1="192" x2="270" y2="192"/></g>
+<rect x="170" y="122" width="80" height="62" fill="var(--blue)"/><line x1="210" y1="122" x2="210" y2="184" stroke="var(--blue2)" stroke-width="3"/>
+<line x1="210" y1="24" x2="210" y2="122" stroke="var(--steel2)" stroke-width="2"/>
+<g fill="var(--yel)" stroke="var(--ink)" stroke-width="1.5"><rect x="270" y="34" width="14" height="12"/><rect x="270" y="88" width="14" height="12"/><rect x="270" y="118" width="14" height="12"/><rect x="270" y="172" width="14" height="12"/><rect x="270" y="202" width="14" height="12"/><rect x="270" y="256" width="14" height="12"/></g>
+<g font-family="Hanken Grotesk,Arial,sans-serif" font-size="14" font-weight="600" fill="var(--ink)"><text x="70" y="72">Floor 3</text><text x="70" y="156">Floor 2</text><text x="70" y="240">Floor 1</text><text x="296" y="152">6 position</text><text x="296" y="170">sensors</text></g>
+</svg></div>
+</article>
+</div></section>
+
+<section class="band plane" id="more"><div class="wrap">
+<h2>More projects</h2>
+<p class="lede" style="margin-top:0">Coursework and self-directed builds across perception, control, PLCs, mechanism design and embedded systems.</p>
+<div class="filters" role="group" aria-label="Filter projects">
+<button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="ai" aria-pressed="false">Vision &amp; AI</button><button type="button" data-f="ctrl" aria-pressed="false">Control &amp; PLC</button><button type="button" data-f="mech" aria-pressed="false">Mechanisms &amp; CAD</button><button type="button" data-f="emb" aria-pressed="false">Embedded &amp; software</button>
+</div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+<h2>Experience and education</h2>
+<div class="two" style="margin-top:20px">
+<div>
+<div class="job"><div class="row"><h3>ABB, Mechatronics Intern</h3><span>Jul to Aug 2026</span></div>
+<p class="meta">Aspire internship · Automation, Process Industries · Cairo</p>
+<p>Selected for ABB's competitive Aspire program. Built the 800xA elevator control case study and rotated through sales, order handling, supply chain, quality (ISO, RCA), finance, project management and SAP. Saw control cabinets assembled and wired at the ABB factory.</p></div>
+<div class="job" style="margin-top:22px"><div class="row"><h3>IGCSE Physics TA Supervisor</h3><span>Sep 2022 to Jul 2023</span></div>
+<p class="meta">Cambridge International Education · Cairo</p>
+<p>Led a team of 20 assistant tutors and mentored 50 students through the year, planning lessons and mock exams with the lead teacher.</p></div>
+</div>
+<div>
+<div class="job"><div class="row"><h3>German International University</h3><span>Graduating 2027</span></div>
+<p class="meta">B.Sc. Mechatronics Engineering, Robotics &amp; Automation · Cairo</p>
+<p>Thesis under joint supervision of Dr. Yasmine Zaghloul (GIU) and Prof. Ansgar Meroth (Heilbronn University of Applied Sciences), carried out in Germany.</p></div>
+<div class="job" style="margin-top:22px"><div class="row"><h3>Volunteering</h3><span>Sep to Oct 2024</span></div>
+<p>Usher on the Graduates Team at the GIU graduation ceremony, assisting 500+ graduates.</p></div>
+</div>
+</div>
+<div class="award"><b>The Human-Robot Collaboration system was the department's only Industrial Robots project selected for the GIU Engineering Exhibition 2026, and was demonstrated to University President Prof. Dr. Slim Abdennadher.</b></div>
+</div></section>
+
+<section class="band plane" id="skills"><div class="wrap">
+<h2>Skills</h2>
+<div class="skills">
+<div><b>Robotics &amp; ROS 2</b><p>ROS 2 Humble, MoveIt2, BehaviorTree.CPP, Groot2, UR5e, Gazebo, RViz</p></div>
+<div><b>Computer vision &amp; AI</b><p>PyTorch, MediaPipe (C++), OpenCV, YOLOv8, stereo calibration, LSTM and BiGRU, OCR, TTS</p></div>
+<div><b>Edge AI &amp; embedded</b><p>Jetson Orin Nano Super, TensorRT, Arduino, ATmega32, ESP32, Proteus</p></div>
+<div><b>Industrial automation</b><p>ABB 800xA, Control Builder, FBD, Siemens S7-1200, TIA Portal, HMI, Modbus TCP, SCADA</p></div>
+<div><b>CAD &amp; simulation</b><p>SolidWorks, Fusion 360, MATLAB, Simulink, Simscape Multibody. MathWorks MATLAB and Simulink Onramp certificates.</p></div>
+<div><b>Cloud &amp; distributed</b><p>Docker, cAdvisor, Prometheus, Grafana, resource autoscaling, federated learning (FedAvg)</p></div>
+<div><b>Software &amp; tools</b><p>Python, C++, Embedded C, Linux and Bash (Ubuntu), Git, Wireshark, PostgreSQL, Express.js</p></div>
+<div><b>Languages</b><p>Arabic (native), English (fluent), German (B1)</p></div>
+</div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+<h2>Let's talk</h2>
+<p style="opacity:.8;max-width:60ch">Looking for a robotics, automation, computer vision or embedded AI internship in Germany from February 2027.</p>
+<div class="two" style="margin-top:20px">
+<dl>
+<dt>Email</dt><dd><a href="mailto:a214.shams@gmail.com">a214.shams@gmail.com</a></dd>
+<dt>Phone (DE)</dt><dd>+49 152 04260622 (calls)</dd>
+<dt>WhatsApp (EG)</dt><dd>+20 106 783 3151</dd>
+</dl>
+<dl>
+<dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/-ahmed-hazem">linkedin.com/in/-ahmed-hazem</a></dd>
+<dt>GitHub</dt><dd><a href="https://github.com/Ahmedhazemm29">github.com/Ahmedhazemm29</a></dd>
+<dt>GrabCAD</dt><dd><a href="https://grabcad.com/ahmed.hazem-23">grabcad.com/ahmed.hazem-23</a></dd>
+</dl>
+</div>
+<p class="small">© 2026 Ahmed Hazem</p>
+</div></footer>
+
+<script>
+{
+const P=[
+{t:"Sports Ball Image Classifier",w:"Feb to May 2026",c:"ai",big:"98.6%",d:"Custom 5-block CNN (BallCNN) trained from scratch in PyTorch to recognise 6 ball types, tested on 289 unseen images. Up from 91% with a classical HSV, Hough, PCA and SVM pipeline.",g:["PyTorch","CNN","Data augmentation"]},
+{t:"Stepper Motor Control, Siemens S7-1200",w:"May to Jun 2026",c:"ctrl",d:"PLC motion control with a TB6600 microstepping driver, FBD logic in TIA Portal for pulse, direction and enable signals. Speed, direction and position control in full and half step, validated for repeatable motion.",g:["S7-1200","TIA Portal","FBD"]},
+{t:"Three-RPR Planar Parallel Robot",w:"Feb to Jun 2026",c:"mech",d:"Designed and assembled a 3-DOF parallel robot for 2D drawing. Three R-P-R legs drive a triangular platform holding a pen, controlling x, y and orientation through its kinematics.",g:["Parallel kinematics","CAD"]},
+{t:"Robotic Arm: 4-DOF Kinematics and Trajectories",w:"Oct to Dec 2025",c:"ctrl",d:"Derived forward and inverse kinematics, generated straight-line and circular task-space trajectories, validated in MATLAB and Simulink, then ran the controller on an Arduino-driven arm.",g:["Kinematics","Simulink","Arduino"]},
+{t:"Industrial Control Systems Security: Modbus TCP",w:"Nov to Dec 2025",c:"emb",d:"ESP32 Modbus TCP server driving a physical output with a Python HMI master. Simulated an ARP-spoofing man-in-the-middle attack and built a Python IDS that flags spoofing and abnormal function codes.",g:["Modbus TCP","SCADA","Python","Wireshark"]},
+{t:"Automated Conveyor System",w:"Sep to Dec 2025",c:"mech",d:"Every part designed in SolidWorks for FDM printing. Arduino Uno, IR sensor and BTS7960 H-bridge stop the JGY-370 motor when an object arrives.",g:["SolidWorks","3D printing","Arduino"]},
+{t:"Ball and Beam Control System",w:"Sep to Dec 2025",c:"ctrl",d:"Feedback control of a ball's position on a tilting beam with Arduino.",g:["Control systems","Arduino"]},
+{t:"Pick-and-Place Linkage",w:"Sep to Dec 2025",c:"mech",d:"Crank-rocker four-bar combined with a parallelogram linkage to keep the end-effector level, analysed and simulated for workspace and trajectory.",g:["Mechanism synthesis","SolidWorks"]},
+{t:"High-Torque Low-RPM Gearbox",w:"Nov 2025",c:"mech",d:"Fully constrained SolidWorks assembly with a Motion Study to verify meshing, published on GrabCAD.",g:["SolidWorks","Motion study"],l:"https://grabcad.com/library/gearbox-174"},
+{t:"Airplane Boarding System, ATmega32",w:"Apr to May 2025",c:"emb",d:"Embedded C on ATmega32 with keypad ID check, meal selection, 16x2 LCD, IR sensing and ADC temperature alerts using interrupts, simulated in Proteus.",g:["ATmega32","Embedded C","Proteus"]},
+{t:"FEA of Bridge Beams",w:"Apr to May 2025",c:"mech",d:"Team of 5. Fusion 360 finite element model of bending and shear under point loads, checked against hand calculations.",g:["Fusion 360","FEA"]},
+{t:"Autonomous Line Following Robot",w:"Nov to Dec 2024",c:"emb",d:"Arduino Uno with IR sensors and an L298N driver, tuned for stable tracking across track conditions.",g:["Arduino","Sensors"]},
+{t:"Smart Bicycle Helmet",w:"Nov to Dec 2024",c:"emb",d:"Accelerometer and temperature sensing on Arduino triggering LED and buzzer alerts; full schematic, integration and scenario testing.",g:["Arduino","Sensor fusion"]},
+{t:"Lab Equipment Inventory Web App",w:"Nov to Dec 2024",c:"emb",d:"Full-stack CRUD app: PostgreSQL schema, Express.js REST API with role-based access, jQuery and Bootstrap front end, tested with Postman.",g:["PostgreSQL","Express.js","REST"]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const grid=document.getElementById('grid');
+const render=f=>{grid.innerHTML=P.filter(p=>f==='all'||p.c===f).map(p=>`<article class="card"><div class="when">${esc(p.w)}</div><h3>${esc(p.t)}</h3>${p.big?`<div class="big">${esc(p.big)}</div>`:''}<p>${esc(p.d)}</p>${p.l?`<p class="tl"><a href="${esc(p.l)}">View on GrabCAD</a></p>`:''}<ul class="tags">${p.g.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')};
+render('all');
+const btns=[...document.querySelectorAll('.filters button')];
+btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render(b.dataset.f)}));
+}
+</script>
+</body>
+</html>
